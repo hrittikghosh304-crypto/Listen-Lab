@@ -41,10 +41,16 @@
     <!-- Installing an update downloaded from GitHub Releases; Android still asks each time. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
-    <!-- The phone's own equalizer, opened from the Equalizer page. -->
+    <!-- The phone's own equalizer, opened from the Equalizer page, and voice search speech recognition. -->
     <queries>
         <intent>
             <action android:name="android.media.action.DISPLAY_AUDIO_EFFECT_CONTROL_PANEL" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
         </intent>
     </queries>
 
@@ -56,18 +62,18 @@
     <uses-feature android:name="android.hardware.location" android:required="false" />
     <uses-feature android:name="android.hardware.location.network" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
-    <!-- OpenTune's own USB DAC driver (Bit-perfect output, direct driver). -->
+    <!-- ListenLab's own USB DAC driver (Bit-perfect output, direct driver). -->
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
 
     <application
-        android:name=".OpenTuneApp"
+        android:name=".ListenLabApp"
         android:allowBackup="true"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@style/Theme.OpenTune"
+        android:theme="@style/Theme.ListenLab"
         android:supportsRtl="true"
         android:localeConfig="@xml/locales_config"
         android:networkSecurityConfig="@xml/network_security_config">
@@ -77,7 +83,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="addon-approve" />
+                <data android:scheme="listenlab" android:host="addon-approve" />
             </intent-filter>
         </activity>
         <activity
@@ -85,7 +91,7 @@
             android:exported="true"
             android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize|stateAlwaysHidden"
-            android:theme="@style/Theme.OpenTune"
+            android:theme="@style/Theme.ListenLab"
             android:supportsPictureInPicture="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout">
             <!-- Turning, folding, unfolding and resizing the window are handled by the
@@ -113,49 +119,49 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="pair" />
+                <data android:scheme="listenlab" android:host="pair" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="add-source" />
+                <data android:scheme="listenlab" android:host="add-source" />
             </intent-filter>
             <intent-filter tools:ignore="AppLinkWarning">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="justshivv.github.io" android:pathPrefix="/Opentune/pair/" />
+                <data android:scheme="https" android:host="justshivv.github.io" android:pathPrefix="/ListenLab/pair/" />
             </intent-filter>
-            <!-- A watch's pairing code: opentune://watch/#<one-use key>. -->
+            <!-- A watch's pairing code: listenlab://watch/#<one-use key>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="watch" />
-                <!-- A TV's pairing code: opentune://tv/…#<one-use key>. -->
-                <data android:scheme="opentune" android:host="tv" />
+                <data android:scheme="listenlab" android:host="watch" />
+                <!-- A TV's pairing code: listenlab://tv/…#<one-use key>. -->
+                <data android:scheme="listenlab" android:host="tv" />
             </intent-filter>
             <!-- A TV's code for pairing this phone as its remote, scanned with the camera app. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="remote" />
+                <data android:scheme="listenlab" android:host="remote" />
             </intent-filter>
-            <!-- Adding this phone to the person's devices: opentune://connect/#<secret>. -->
+            <!-- Adding this phone to the person's devices: listenlab://connect/#<secret>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="connect" />
+                <data android:scheme="listenlab" android:host="connect" />
             </intent-filter>
-            <!-- Invites to a Listen together room: opentune://together/<code>. -->
+            <!-- Invites to a Listen together room: listenlab://together/<code>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="opentune" android:host="together" />
+                <data android:scheme="listenlab" android:host="together" />
             </intent-filter>
             <!-- GitHub Pages cannot publish assetlinks.json at the domain root;
                  browsers use the invite landing page when Android has no default handler. -->
@@ -163,14 +169,14 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="justshivv.github.io" android:pathPrefix="/Opentune/together/" />
+                <data android:scheme="https" android:host="justshivv.github.io" android:pathPrefix="/ListenLab/together/" />
             </intent-filter>
-            <!-- "Play … on OpenTune" from the Assistant. -->
+            <!-- "Play … on ListenLab" from the Assistant. -->
             <intent-filter>
                 <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-            <!-- Shared links ("Share to OpenTune"). -->
+            <!-- Shared links ("Share to ListenLab"). -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -182,6 +188,46 @@
         <activity-alias android:name=".icon.Classic" android:targetActivity=".MainActivity"
             android:enabled="true" android:exported="true"
             android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Emerald" android:targetActivity=".MainActivity"
+            android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_emerald" android:roundIcon="@mipmap/ic_launcher_emerald" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Chrome" android:targetActivity=".MainActivity"
+            android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_chrome" android:roundIcon="@mipmap/ic_launcher_chrome" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Crimson" android:targetActivity=".MainActivity"
+            android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Horizon" android:targetActivity=".MainActivity"
+            android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_horizon" android:roundIcon="@mipmap/ic_launcher_horizon" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias android:name=".icon.Violet" android:targetActivity=".MainActivity"
+            android:enabled="false" android:exported="true"
+            android:icon="@mipmap/ic_launcher_violet" android:roundIcon="@mipmap/ic_launcher_violet" android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -329,7 +375,7 @@
                 android:resource="@xml/share_paths" />
         </provider>
 
-        <!-- Shows OpenTune as a media app in Android Auto. -->
+        <!-- Shows ListenLab as a media app in Android Auto. -->
         <meta-data
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
@@ -338,7 +384,7 @@
         <activity
             android:name=".ui.spotify.ExportifyActivity"
             android:exported="false"
-            android:theme="@style/Theme.OpenTune"
+            android:theme="@style/Theme.ListenLab"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Account browsers fill their own window, outside the player and app chrome.
@@ -347,7 +393,7 @@
         <activity
             android:name=".ui.account.SignInActivity"
             android:exported="false"
-            android:theme="@style/Theme.OpenTune"
+            android:theme="@style/Theme.ListenLab"
             android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout" />
 
@@ -355,7 +401,7 @@
         <activity
             android:name=".ui.spotify.SpotifyConnectActivity"
             android:exported="false"
-            android:theme="@style/Theme.OpenTune"
+            android:theme="@style/Theme.ListenLab"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- The home-screen widget. -->

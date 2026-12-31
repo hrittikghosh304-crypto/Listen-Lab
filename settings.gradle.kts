@@ -21,10 +21,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OpenTune"
+rootProject.name = "ListenLab"
 include(":app")
 include(":shared")
 include(":core")
-include(":wear")
-include(":tv")
-include(":desktop")
