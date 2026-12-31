@@ -6,7 +6,7 @@ shows up in a TV's apps row. Both run on the same shared code (`core/`), so
 YouTube Music, lyrics, the library, history and the player service behave the same.
 
 Install `ListenLab-TV-<version>.apk` from the
-[releases](https://github.com/justshivv/ListenLab/releases) page, then open
+[releases](https://github.com/hrittikghosh304-crypto/Listen-Lab/releases) page, then open
 Listen Lab from the TV's apps row. The package is `com.listen.lab.tv`, so it installs
 beside the phone app on the same device without replacing it.
 

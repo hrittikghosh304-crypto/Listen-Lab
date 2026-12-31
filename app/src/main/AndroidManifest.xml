@@ -131,7 +131,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="justshivv.github.io" android:pathPrefix="/ListenLab/pair/" />
+                <data android:scheme="https" android:host="hrittikghosh304-crypto.github.io" android:pathPrefix="/ListenLab/pair/" />
             </intent-filter>
             <!-- A watch's pairing code: listenlab://watch/#<one-use key>. -->
             <intent-filter>
@@ -169,7 +169,7 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="justshivv.github.io" android:pathPrefix="/ListenLab/together/" />
+                <data android:scheme="https" android:host="hrittikghosh304-crypto.github.io" android:pathPrefix="/ListenLab/together/" />
             </intent-filter>
             <!-- "Play … on ListenLab" from the Assistant. -->
             <intent-filter>

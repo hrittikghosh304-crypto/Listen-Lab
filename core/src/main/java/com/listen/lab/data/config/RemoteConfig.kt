@@ -27,7 +27,7 @@ data class AppConfig(
     val banners: List<RemoteBanner> = emptyList(), val playlists: List<RemotePlaylist> = emptyList(),
     val sources: List<RemoteSource>? = null,
     val github: String = "https://github.com/hrittikghosh304-crypto/Listen-Lab", val discord: String = "https://discord.gg/aqGA9ekG2H",
-    val web: String = "https://justshivv.github.io/ListenLab/player/", val tv: String = "https://justshivv.github.io/ListenLab/",
+    val web: String = "https://hrittikghosh304-crypto.github.io/ListenLab/player/", val tv: String = "https://hrittikghosh304-crypto.github.io/ListenLab/",
     val timeoutMs: Long = 8000, val retries: Int = 2, val communityPrompts: Boolean = true,
     /** The optional links the dashboard set (website, privacy, donate and social accounts), by key; unset ones are absent. */
     val extra: Map<String, String> = emptyMap(),

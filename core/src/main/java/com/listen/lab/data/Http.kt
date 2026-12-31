@@ -114,7 +114,7 @@ object Http {
      * where to reach whoever runs it. Only its hosts are given this name; every
      * other request keeps the headers its caller set, YouTube's above all.
      */
-    private val WIKIMEDIA_AGENT = "Listen Lab (https://github.com/justshivv/listenlab) okhttp/${okhttp3.OkHttp.VERSION}"
+    private val WIKIMEDIA_AGENT = "Listen Lab (https://github.com/hrittikghosh304-crypto/Listen-Lab) okhttp/${okhttp3.OkHttp.VERSION}"
     private val namedForWikimedia = okhttp3.Interceptor { chain ->
         val request = chain.request()
         val host = request.url.host

@@ -43,10 +43,10 @@ import okhttp3.Request
  * such limit, and the APK's address is built from the release's file names.
  */
 object UpdateCheck {
-    private const val LATEST = "https://api.github.com/repos/justshivv/ListenLab/releases/latest"
-    private const val LATEST_PAGE = "https://github.com/justshivv/ListenLab/releases/latest"
-    private const val DOWNLOADS = "https://github.com/justshivv/ListenLab/releases/download"
-    const val RELEASES_PAGE = "https://github.com/justshivv/ListenLab/releases"
+    private const val LATEST = "https://api.github.com/repos/hrittikghosh304-crypto/Listen-Lab/releases/latest"
+    private const val LATEST_PAGE = "https://github.com/hrittikghosh304-crypto/Listen-Lab/releases/latest"
+    private const val DOWNLOADS = "https://github.com/hrittikghosh304-crypto/Listen-Lab/releases/download"
+    const val RELEASES_PAGE = "https://github.com/hrittikghosh304-crypto/Listen-Lab/releases"
     /** How often the automatic check goes online, at most. */
     private const val AUTO_EVERY_MS = 6L * 60 * 60 * 1000
     /**

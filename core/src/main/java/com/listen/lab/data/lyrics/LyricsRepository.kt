@@ -65,7 +65,7 @@ import okhttp3.Request
  */
 object LyricsRepository {
     private const val BASE = "https://lrclib.net/api"
-    private const val USER_AGENT = "Listen Lab (https://github.com/justshivv/ListenLab)"
+    private const val USER_AGENT = "Listen Lab (https://github.com/hrittikghosh304-crypto/Listen-Lab)"
     private const val TAG = "Lyrics"
     /** A card's kind of item, once mistaken for the artist. */
     private val NOT_AN_ARTIST = setOf("song", "video", "single", "ep", "album")

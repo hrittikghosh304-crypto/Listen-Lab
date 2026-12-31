@@ -38,7 +38,7 @@ object LyricsPlus {
         "https://lyricsplus.binimum.org",
         "https://lyricsplus.prjktla.my.id",
     )
-    private const val USER_AGENT = "Listen Lab (+https://github.com/justshivv/ListenLab)"
+    private const val USER_AGENT = "Listen Lab (+https://github.com/hrittikghosh304-crypto/Listen-Lab)"
     /** How long the last good server has before the rest are asked too. */
     private const val HEAD_START_MS = 2_500L
     private const val BUDGET_MS = 9_000L

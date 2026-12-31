@@ -81,7 +81,7 @@ object MusicLinks {
 
     private suspend fun get(url: String): String? = runInterruptible(Dispatchers.IO) {
         runCatching {
-            Http.client.newCall(Request.Builder().url(url).header("User-Agent", "Listen Lab (+https://github.com/justshivv/ListenLab)").build()).execute()
+            Http.client.newCall(Request.Builder().url(url).header("User-Agent", "Listen Lab (+https://github.com/hrittikghosh304-crypto/Listen-Lab)").build()).execute()
                 .use { if (it.isSuccessful) it.body?.string() else null }
         }.getOrNull()
     }

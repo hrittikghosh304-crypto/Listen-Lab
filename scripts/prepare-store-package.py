@@ -29,10 +29,10 @@ def prepare(commit, output):
     (output / 'release.json').write_text(json.dumps({
         'name': 'ListenLab', 'packageName': 'com.listen.lab', 'versionName': version,
         'versionCode': code, 'sourceCommit': commit,
-        'website': 'https://justshivv.github.io/ListenLab/',
-        'privacyPolicy': 'https://justshivv.github.io/ListenLab/privacy/',
-        'sourceCode': 'https://github.com/justshivv/ListenLab',
-        'releasePage': 'https://github.com/justshivv/ListenLab/releases/latest',
+        'website': 'https://hrittikghosh304-crypto.github.io/ListenLab/',
+        'privacyPolicy': 'https://hrittikghosh304-crypto.github.io/ListenLab/privacy/',
+        'sourceCode': 'https://github.com/hrittikghosh304-crypto/Listen-Lab',
+        'releasePage': 'https://github.com/hrittikghosh304-crypto/Listen-Lab/releases/latest',
         'fdroidStatus': 'Submission draft; source build and scanner review required',
     }, indent=2) + '\n')
     shutil.copy(ROOT / 'docs/publishing.md', output / 'PUBLISHING.md')

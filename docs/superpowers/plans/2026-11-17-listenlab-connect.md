@@ -22,7 +22,7 @@
 - **Key derivation:** `tag = hex(HKDF-SHA256(ikm=secret, salt=empty, info="listenlab/connect/tag", L=16))` (32 hex chars). `key = HKDF-SHA256(ikm=secret, salt=empty, info="listenlab/connect/key", L=32)`.
 - **Sealing:** AES-GCM, `base64(iv12 || ciphertext+tag16)`, the group tag as associated data. This is the same as the existing `gcmSeal` / `gcmOpen`.
 - **Secret encoding:** 32 bytes, base64url without padding.
-- **Links:** `listenlab://connect/#<secret>` and `https://justshivv.github.io/ListenLab/player/#/settings/devices?join=<secret>`.
+- **Links:** `listenlab://connect/#<secret>` and `https://hrittikghosh304-crypto.github.io/ListenLab/player/#/settings/devices?join=<secret>`.
 - **Timings:**
   - `presence` every 30 s; a device is gone after 75 s;
   - `state` every 5 s while playing, and on every change;
@@ -95,7 +95,7 @@ class ConnectGroup(val secret: ByteArray) {
     fun open(sealed: String): String? = gcmOpen(key, tag, sealed)
     val encoded: String get() = Base64.getUrlEncoder().withoutPadding().encodeToString(secret)
     val appLink: String get() = "listenlab://connect/#$encoded"
-    val webLink: String get() = "https://justshivv.github.io/ListenLab/player/#/settings/devices?join=$encoded"
+    val webLink: String get() = "https://hrittikghosh304-crypto.github.io/ListenLab/player/#/settings/devices?join=$encoded"
     override fun equals(other: Any?) = other is ConnectGroup && other.secret.contentEquals(secret)
     override fun hashCode() = secret.contentHashCode()
 
@@ -107,7 +107,7 @@ class ConnectGroup(val secret: ByteArray) {
             val value = text?.trim() ?: return null
             val raw = when {
                 value.startsWith("listenlab://connect/#") -> value.removePrefix("listenlab://connect/#")
-                value.startsWith("https://justshivv.github.io/ListenLab/player/") -> value.substringAfter("#/settings/devices?join=", "").substringBefore('&')
+                value.startsWith("https://hrittikghosh304-crypto.github.io/ListenLab/player/") -> value.substringAfter("#/settings/devices?join=", "").substringBefore('&')
                 "://" in value -> return null
                 else -> value
             }

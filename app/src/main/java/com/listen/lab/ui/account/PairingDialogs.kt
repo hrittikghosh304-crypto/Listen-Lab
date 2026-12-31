@@ -61,7 +61,7 @@ object PairingLinks {
             return true
         }
         val own = uri.scheme == "listenlab" && uri.host == "pair"
-        val site = uri.scheme == "https" && uri.host == "justshivv.github.io" && uri.path == "/ListenLab/pair/"
+        val site = uri.scheme == "https" && uri.host == "hrittikghosh304-crypto.github.io" && uri.path == "/ListenLab/pair/"
         if (!own && !site) return false
         // Opened again from Recents, Android hands back the link the app was first opened
         // with: a code already dealt with (or run out), not a new scan.

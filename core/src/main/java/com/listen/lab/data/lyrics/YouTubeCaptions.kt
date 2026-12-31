@@ -112,7 +112,7 @@ object Unison {
             .addQueryParameter("artist", artist)
             .apply { if (durationMs > 0) addQueryParameter("duration", (durationMs / 1000).toString()) }
             .build()
-        val text = Http.client.newCall(Request.Builder().url(url).header("User-Agent", "Listen Lab (+https://github.com/justshivv/ListenLab)").build()).execute().use {
+        val text = Http.client.newCall(Request.Builder().url(url).header("User-Agent", "Listen Lab (+https://github.com/hrittikghosh304-crypto/Listen-Lab)").build()).execute().use {
             if (it.code == 404 || !it.isSuccessful) return null
             it.body?.string().orEmpty()
         }

@@ -203,7 +203,7 @@ enum class ScannedCode {
             return when {
                 t.startsWith("listenlab://pair/web", ignoreCase = true) -> WEB_SIGN_IN
                 t.startsWith("listenlab://pair", ignoreCase = true) -> SIGN_IN
-                t.startsWith("https://justshivv.github.io/ListenLab/pair/", ignoreCase = true) -> SIGN_IN
+                t.startsWith("https://hrittikghosh304-crypto.github.io/ListenLab/pair/", ignoreCase = true) -> SIGN_IN
                 t.startsWith("listenlab://remote", ignoreCase = true) -> REMOTE
                 t.startsWith("listenlab://", ignoreCase = true) -> OTHER_LISTEN_LAB
                 else -> NOT_LISTEN_LAB

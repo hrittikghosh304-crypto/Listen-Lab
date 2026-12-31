@@ -210,7 +210,7 @@ class RemoteLinkTest {
     @Test fun eitherScannerKnowsTheOtherCode() {
         val signIn = com.listen.lab.data.account.PairingOffer.create("192.168.1.20", 40000)
         assertEquals(ScannedCode.SIGN_IN, ScannedCode.of(signIn.link))
-        assertEquals(ScannedCode.SIGN_IN, ScannedCode.of("https://justshivv.github.io/ListenLab/pair/#abc"))
+        assertEquals(ScannedCode.SIGN_IN, ScannedCode.of("https://hrittikghosh304-crypto.github.io/ListenLab/pair/#abc"))
         assertEquals(ScannedCode.WEB_SIGN_IN, ScannedCode.of("listenlab://pair/web#abc"))
         assertEquals(ScannedCode.REMOTE, ScannedCode.of(host.createInvite().link))
         assertEquals(ScannedCode.OTHER_LISTEN_LAB, ScannedCode.of("listenlab://together/ABCD"))

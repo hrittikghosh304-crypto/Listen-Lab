@@ -67,7 +67,7 @@ internal object CommunityLinks {
         false
     }
 
-    /** "github.com/justshivv/ListenLab" from the link: what to type where nothing opens it. */
+    /** "github.com/hrittikghosh304-crypto/Listen-Lab" from the link: what to type where nothing opens it. */
     fun shown(url: String): String = url.substringAfter("://").removePrefix("www.").trimEnd('/')
 }
 
